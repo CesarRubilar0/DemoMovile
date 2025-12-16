@@ -1,17 +1,25 @@
-# Marcial Mobile (Ionic + Angular)
+# NakMuay Mobile (Ionic + Angular)
 
-Gestion de alumnos de Muay Thai con CRUD conectado a Spring Boot, Camara y Geolocalizacion via Capacitor, y autenticacion con token almacenado en Preferences.
+Gestión de alumnos de Muay Thai con CRUD conectado a Spring Boot, cámara y geolocalización vía Capacitor, y autenticación con token en Preferences.
+
+## Backend (API)
+- URL actual: https://nakmuay-api-nfg4.onrender.com/api
+- Endpoints usados:
+	- POST /auth/login
+	- POST /auth/register
+	- GET/POST/PUT/DELETE /alumnos
+
+Para cambiar la URL, edita:
+- `src/environments/environment.ts`
+- `src/environments/environment.prod.ts`
 
 ## Requisitos
-- Node 18+
-- Ionic CLI
-- Android Studio (para pruebas nativas)
+- Node 20+
+- Ionic CLI (opcional para `serve`): `npm i -g @ionic/cli`
 
-## Instalacion
+## Instalación
 ```bash
 npm install
-npm install @capacitor/camera @capacitor/geolocation @capacitor/preferences
-npx cap sync
 ```
 
 ## Desarrollo
@@ -19,7 +27,13 @@ npx cap sync
 ionic serve
 ```
 
-## Android
+## Build + Capacitor
+```bash
+ionic build
+npx cap sync
+```
+
+## Android (opcional)
 ```bash
 ionic build
 ionic cap add android
@@ -27,16 +41,19 @@ ionic cap sync android
 ionic cap open android
 ```
 
-## Backend
-Configura `src/environments/environment.ts` con `apiBaseUrl` apuntando a tu Spring Boot (por defecto `http://localhost:8080/api`).
+## Flujo de rutas
+- Público: `inicio`, `login`, `registro`
+- Privadas (con token): `home`, `alumnos`, `galeria`, `plan`, `admin`
+- Tras login/registro → redirige a `inicio`.
 
-## Funcionalidades
-- CRUD de alumnos: crear/editar/eliminar/listar
-- Camara: captura foto de perfil y se envia en base64
-- Geolocalizacion: obtiene latitud/longitud y permite abrir Google Maps
-- Auth: login/registro, token guardado en Preferences, guard de rutas y interceptor
-- UI: menu lateral, Inicio, Login/Registro, Home (lista), Formulario, Galeria, Plan
+## Autenticación
+- Interceptor añade `Authorization: Bearer <token>`
+- Token persistido con Capacitor Preferences
 
-## Notas
-- Si pruebas en navegador, la geolocalizacion puede ser limitada.
-- En dispositivos/emulador, asegure permisos de Camara y Ubicacion.
+## Capacitor
+- Cámara: base64 para `fotoPerfil`
+- Geolocalización: `latitud`/`longitud` y apertura de Google Maps
+
+## Troubleshooting
+- Si `npx cap sync` falla por `www` faltante, ejecuta `ionic build` primero.
+- Si ves error CORS, habilítalo en Spring Boot (`@CrossOrigin` o filtro global).
