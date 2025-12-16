@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="card">
+    <h2>Iniciar Sesion</h2>
+    <form [formGroup]="form" (ngSubmit)="ingresar()">
+      <ion-list>
+        <ion-item>
+          <ion-label position="floating">Correo electronico</ion-label>
+          <ion-input type="email" formControlName="email" autocomplete="email"></ion-input>
+        </ion-item>
+        <ion-text color="medium" class="hint">Nunca compartiremos tu correo con nadie.</ion-text>
+
+        <ion-item>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input type="password" formControlName="password" autocomplete="current-password"></ion-input>
+        </ion-item>
+        <ion-text color="medium" class="hint">Nunca compartiremos tu contraseña.</ion-text>
+
+        <ion-item lines="none">
+          <ion-checkbox slot="start" formControlName="recordar"></ion-checkbox>
+          <ion-label>Recuerdame</ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-button expand="block" type="submit" [disabled]="cargando">Entrar</ion-button>
+
+      <div class="estado" *ngIf="cargando">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+      <ion-text color="danger" *ngIf="errorMensaje">{{ errorMensaje }}</ion-text>
+
+      <div class="foot">
+        <ion-text color="medium">¿No tienes cuenta?</ion-text>
+        <a routerLink="/registro">Registrate</a>
+      </div>
+    </form>
+  </div>
+</ion-content>

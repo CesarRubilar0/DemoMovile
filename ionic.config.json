@@ -1,0 +1,7 @@
+{
+  "name": "marcial-mobile",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

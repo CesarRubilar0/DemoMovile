@@ -1,0 +1,35 @@
+<app-top-nav></app-top-nav>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="cargar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-text color="medium" class="header-text">
+    <p>Aquí puedes cambiar la categoría de los alumnos.</p>
+  </ion-text>
+
+  <ion-list inset *ngIf="!cargando && alumnos.length">
+    <ion-item *ngFor="let alumno of alumnos">
+      <ion-label class="alumno-label">
+        <h3>{{ alumno.nombre }}</h3>
+        <p>{{ alumno.latitud | number:'1.4-4' }}, {{ alumno.longitud | number:'1.4-4' }}</p>
+      </ion-label>
+      <ion-select
+        [(ngModel)]="alumno.nivel"
+        interface="popover"
+        (ionChange)="guardarCategoria(alumno)"
+        slot="end"
+        class="categoria-select"
+      >
+        <ion-select-option *ngFor="let nivel of niveles" [value]="nivel">{{ nivel }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </ion-list>
+
+  <ion-text color="danger" *ngIf="errorMensaje">{{ errorMensaje }}</ion-text>
+</ion-content>

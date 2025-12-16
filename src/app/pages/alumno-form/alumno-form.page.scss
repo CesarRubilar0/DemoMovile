@@ -1,0 +1,25 @@
+.formulario {
+  padding: 16px;
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.estado {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.m-8 {
+  margin: 8px 16px 0;
+}
+
+ion-card ion-img {
+  max-height: 240px;
+  object-fit: cover;
+}

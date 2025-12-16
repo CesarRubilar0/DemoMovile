@@ -1,0 +1,19 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Academia Nak Muay</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="hero">
+    <h1>Muay Thai para todos los niveles</h1>
+    <p>Entrena, sigue tu plan y comparte tu progreso con la comunidad.</p>
+    <div class="cta">
+      <ion-button color="primary" (click)="irRegistro()">Inscribirme</ion-button>
+      <ion-button fill="outline" (click)="irLogin()">Ya tengo cuenta</ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,28 @@
+.estado {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.header-text {
+  padding: 16px;
+  text-align: center;
+}
+
+.empty {
+  text-align: center;
+  padding: 24px;
+}
+
+.alumno-label {
+  h3 {
+    margin-bottom: 4px;
+  }
+  p {
+    font-size: 12px;
+  }
+}
+
+.categoria-select {
+  min-width: 100px;
+}

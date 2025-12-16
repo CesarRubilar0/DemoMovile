@@ -1,0 +1,71 @@
+<app-top-nav></app-top-nav>
+
+<ion-content [fullscreen]="true">
+  <form class="formulario" [formGroup]="form" (ngSubmit)="guardar()">
+    <ion-list inset>
+      <ion-item>
+        <ion-label position="floating">Nombre *</ion-label>
+        <ion-input type="text" formControlName="nombre"></ion-input>
+      </ion-item>
+      <ion-note *ngIf="form.get('nombre')?.touched && form.get('nombre')?.invalid" color="danger" class="m-8">
+        Ingresa un nombre valido (minimo 2 caracteres).
+      </ion-note>
+
+      <ion-item>
+        <ion-label position="floating">Nivel *</ion-label>
+        <ion-select formControlName="nivel" interface="popover">
+          <ion-select-option value="Basico">Basico</ion-select-option>
+          <ion-select-option value="Intermedio">Intermedio</ion-select-option>
+          <ion-select-option value="Avanzado">Avanzado</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Foto de perfil *</ion-label>
+        <ion-button size="small" fill="outline" type="button" (click)="tomarFoto()">Tomar foto</ion-button>
+      </ion-item>
+      <ion-card *ngIf="fotoPreview">
+        <ion-card-header>
+          <ion-card-title>Vista previa</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-img [src]="fotoPreview"></ion-img>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-item>
+        <ion-label position="stacked">Latitud *</ion-label>
+        <ion-input formControlName="latitud" type="number" inputmode="decimal" readonly></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Longitud *</ion-label>
+        <ion-input formControlName="longitud" type="number" inputmode="decimal" readonly></ion-input>
+      </ion-item>
+      <ion-button expand="block" fill="outline" type="button" (click)="obtenerUbicacion()">
+        Obtener ubicacion
+      </ion-button>
+      <ion-button expand="block" fill="clear" color="primary" type="button" (click)="abrirMapsDesdeForm()" [disabled]="!form.value.latitud || !form.value.longitud">
+        Ver en Google Maps
+      </ion-button>
+    </ion-list>
+
+    <div class="acciones">
+      <ion-button expand="block" type="submit" [disabled]="cargando">Guardar</ion-button>
+      <ion-button
+        *ngIf="modoEdicion"
+        expand="block"
+        color="danger"
+        fill="outline"
+        type="button"
+        (click)="confirmarEliminar()"
+      >
+        Eliminar
+      </ion-button>
+    </div>
+
+    <div class="estado" *ngIf="cargando">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+    <ion-text color="danger" *ngIf="errorMensaje">{{ errorMensaje }}</ion-text>
+  </form>
+</ion-content>

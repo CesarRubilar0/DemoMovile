@@ -1,0 +1,13 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>NakMuay</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goto('/inicio')">Inicio</ion-button>
+      <ion-button (click)="goto('/galeria')">Galería</ion-button>
+      <ion-button (click)="goto('/alumnos')">Alumnos</ion-button>
+      <ion-button (click)="goto('/plan')">Plan</ion-button>
+      <ion-button *ngIf="(isAdmin$ | async)" (click)="goto('/admin')">Admin</ion-button>
+      <ion-button color="medium" (click)="logout()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

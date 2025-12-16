@@ -1,0 +1,54 @@
+<app-top-nav></app-top-nav>
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Alumnos</ion-title>
+  </ion-toolbar>
+  </ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="cargar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-list inset *ngIf="!cargando && alumnos.length">
+    <ion-item button detail="false" *ngFor="let alumno of alumnos" (click)="editar(alumno)">
+      <ion-avatar slot="start">
+        <img [src]="aSeguraDataUrl(alumno.fotoPerfil)" alt="foto" />
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ alumno.nombre }}</h2>
+        <p>
+          {{ alumno.nivel }} ·
+          {{ alumno.latitud | number:'1.4-4' }}, {{ alumno.longitud | number:'1.4-4' }}
+          <ion-button size="small" fill="clear" color="primary" (click)="$event.stopPropagation(); abrirMaps(alumno)">
+            <ion-icon name="location-outline"></ion-icon>
+          </ion-button>
+        </p>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button color="medium" fill="clear" (click)="$event.stopPropagation(); editar(alumno)">
+          <ion-icon name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button color="danger" fill="clear" (click)="$event.stopPropagation(); confirmarEliminar(alumno)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+
+  <ion-text color="medium" *ngIf="!cargando && !alumnos.length">
+    <p class="empty">No hay alumnos. Crea el primero.</p>
+  </ion-text>
+
+  <ion-text color="danger" *ngIf="errorMensaje">{{ errorMensaje }}</ion-text>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="nuevo()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

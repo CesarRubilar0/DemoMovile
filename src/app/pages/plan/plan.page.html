@@ -1,0 +1,28 @@
+<app-top-nav></app-top-nav>
+
+<ion-content [fullscreen]="true">
+  <form class="formulario" [formGroup]="form" (ngSubmit)="guardar()">
+    <ion-list inset>
+      <ion-item>
+        <ion-label position="stacked">Objetivo</ion-label>
+        <ion-input formControlName="objetivo" placeholder="Cardio, pelea amateur, fuerza"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Reseña / aprendizaje</ion-label>
+        <ion-textarea formControlName="reseña" autoGrow="true"></ion-textarea>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Peleador favorito</ion-label>
+        <ion-input formControlName="peleadorFavorito"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="stacked">Lugar donde has peleado</ion-label>
+        <ion-input formControlName="lugarPelea"></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <div class="acciones">
+      <ion-button expand="block" type="submit">Guardar</ion-button>
+    </div>
+  </form>
+</ion-content>
